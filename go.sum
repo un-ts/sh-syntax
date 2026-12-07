@@ -10,3 +10,5 @@ github.com/rogpeppe/go-internal v1.16.0 h1:O9DK+vNMDVGLr2BeZqmpLeMjiMNkuXfcqntWb
 github.com/rogpeppe/go-internal v1.16.0/go.mod h1:DrUVZyrJU+txYW5/1kwtXQSMFio52ZOxX7yM1VHvnxs=
 mvdan.cc/sh/v3 v3.14.1-0.20261114222558-6f0102cc00b2 h1:gu3Bgt7ZcUYg6jC8k1GgCWpRiRwRLNsAkYvD4Va9WdU=
 mvdan.cc/sh/v3 v3.14.1-0.20261114222558-6f0102cc00b2/go.mod h1:2uxr7hecXs3qJJcG2cLEg2jCw3HXLP9a0XdS3Umtqfg=
+mvdan.cc/sh/v3 v3.15.0 h1:qGePM7p8RUmyazU6Gi9meJgKEahtiYny1/+3mTyUmsA=
+mvdan.cc/sh/v3 v3.15.0/go.mod h1:aw88YuG4RsL9nGYgFX6kUamy1LoPBE6nS8enb4agjRI=
