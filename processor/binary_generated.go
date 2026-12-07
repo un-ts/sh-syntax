@@ -1080,6 +1080,8 @@ func writeWhileClauseBinary(buf *bytes.Buffer, v *syntax.WhileClause) {
 	writeBinaryPos(buf, v.DoPos)
 	writeBinaryPos(buf, v.DonePos)
 	writeBinaryBool(buf, v.Until)
+	writeBinaryBool(buf, v.Braces)
+	writeBinaryBool(buf, v.Short)
 	writeBinaryUint(buf, uint64(len(v.Cond)))
 	for _, item := range v.Cond {
 		if item == nil {
@@ -1143,6 +1145,20 @@ func readWhileClauseBinary(r *binaryReader) (*syntax.WhileClause, error) {
 			return nil, err
 		}
 		v.Until = value
+	}
+	{
+		value, err := r.bool()
+		if err != nil {
+			return nil, err
+		}
+		v.Braces = value
+	}
+	{
+		value, err := r.bool()
+		if err != nil {
+			return nil, err
+		}
+		v.Short = value
 	}
 	{
 		count, err := r.count()
@@ -1226,7 +1242,9 @@ func writeForClauseBinary(buf *bytes.Buffer, v *syntax.ForClause) {
 	writeBinaryPos(buf, v.DoPos)
 	writeBinaryPos(buf, v.DonePos)
 	writeBinaryBool(buf, v.Select)
+	writeBinaryBool(buf, v.Foreach)
 	writeBinaryBool(buf, v.Braces)
+	writeBinaryBool(buf, v.Short)
 	writeLoopBinary(buf, v.Loop)
 	writeBinaryUint(buf, uint64(len(v.Do)))
 	for _, item := range v.Do {
@@ -1284,7 +1302,21 @@ func readForClauseBinary(r *binaryReader) (*syntax.ForClause, error) {
 		if err != nil {
 			return nil, err
 		}
+		v.Foreach = value
+	}
+	{
+		value, err := r.bool()
+		if err != nil {
+			return nil, err
+		}
 		v.Braces = value
+	}
+	{
+		value, err := r.bool()
+		if err != nil {
+			return nil, err
+		}
+		v.Short = value
 	}
 	{
 		item, err := readLoopBinary(r)
@@ -1340,6 +1372,7 @@ func writeRepeatClauseBinary(buf *bytes.Buffer, v *syntax.RepeatClause) {
 	writeBinaryPos(buf, v.DoPos)
 	writeBinaryPos(buf, v.DonePos)
 	writeBinaryBool(buf, v.Braces)
+	writeBinaryBool(buf, v.Short)
 	if v.Count == nil {
 		writeBinaryBool(buf, false)
 	} else {
@@ -1396,6 +1429,13 @@ func readRepeatClauseBinary(r *binaryReader) (*syntax.RepeatClause, error) {
 			return nil, err
 		}
 		v.Braces = value
+	}
+	{
+		value, err := r.bool()
+		if err != nil {
+			return nil, err
+		}
+		v.Short = value
 	}
 	{
 		present, err := r.bool()
@@ -1469,6 +1509,8 @@ func writeWordIterBinary(buf *bytes.Buffer, v *syntax.WordIter) {
 		}
 	}
 	writeBinaryPos(buf, v.InPos)
+	writeBinaryPos(buf, v.Lparen)
+	writeBinaryPos(buf, v.Rparen)
 	writeBinaryUint(buf, uint64(len(v.Items)))
 	for _, item := range v.Items {
 		if item == nil {
@@ -1528,6 +1570,20 @@ func readWordIterBinary(r *binaryReader) (*syntax.WordIter, error) {
 			return nil, err
 		}
 		v.InPos = value
+	}
+	{
+		value, err := r.pos()
+		if err != nil {
+			return nil, err
+		}
+		v.Lparen = value
+	}
+	{
+		value, err := r.pos()
+		if err != nil {
+			return nil, err
+		}
+		v.Rparen = value
 	}
 	{
 		count, err := r.count()
@@ -2994,6 +3050,7 @@ func writeCaseItemBinary(buf *bytes.Buffer, v *syntax.CaseItem) {
 	writeBinaryNodeBounds(buf, v)
 	writeBinaryUint(buf, uint64(v.Op))
 	writeBinaryPos(buf, v.OpPos)
+	writeBinaryPos(buf, v.Lparen)
 	writeBinaryUint(buf, uint64(len(v.Comments)))
 	for i := range v.Comments {
 		writeCommentBinary(buf, &v.Comments[i])
@@ -3043,6 +3100,13 @@ func readCaseItemBinary(r *binaryReader) (*syntax.CaseItem, error) {
 			return nil, err
 		}
 		v.OpPos = value
+	}
+	{
+		value, err := r.pos()
+		if err != nil {
+			return nil, err
+		}
+		v.Lparen = value
 	}
 	{
 		count, err := r.count()
