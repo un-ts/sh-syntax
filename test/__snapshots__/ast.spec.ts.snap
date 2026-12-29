@@ -1086,6 +1086,7 @@ exports[`full AST snapshot 1`] = `
           "line": 15,
           "offset": 174,
         },
+        "foreach": false,
         "loop": {
           "end": 186,
           "inPos": {
@@ -1141,6 +1142,11 @@ exports[`full AST snapshot 1`] = `
               "type": "Word",
             },
           ],
+          "lparen": {
+            "column": 0,
+            "line": 0,
+            "offset": 0,
+          },
           "name": {
             "end": 179,
             "start": 178,
@@ -1158,10 +1164,16 @@ exports[`full AST snapshot 1`] = `
             },
           },
           "names": [],
+          "rparen": {
+            "column": 0,
+            "line": 0,
+            "offset": 0,
+          },
           "start": 178,
           "type": "WordIter",
         },
         "select": false,
+        "short": false,
         "start": 174,
         "type": "ForClause",
       },
@@ -1187,6 +1199,7 @@ exports[`full AST snapshot 1`] = `
     {
       "background": false,
       "cmd": {
+        "braces": false,
         "cond": [
           {
             "background": false,
@@ -1427,6 +1440,7 @@ exports[`full AST snapshot 1`] = `
           "offset": 247,
         },
         "end": 251,
+        "short": false,
         "start": 209,
         "type": "WhileClause",
         "until": false,
@@ -1522,6 +1536,11 @@ exports[`full AST snapshot 1`] = `
             "comments": [],
             "end": 288,
             "lastComments": [],
+            "lparen": {
+              "column": 0,
+              "line": 0,
+              "offset": 0,
+            },
             "op": 35,
             "opPos": {
               "column": 12,
@@ -1637,6 +1656,11 @@ exports[`full AST snapshot 1`] = `
             "comments": [],
             "end": 307,
             "lastComments": [],
+            "lparen": {
+              "column": 0,
+              "line": 0,
+              "offset": 0,
+            },
             "op": 35,
             "opPos": {
               "column": 16,

@@ -7197,17 +7197,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"shell-quote@npm:1.12.0":
+"shell-quote@npm:1.12.0, shell-quote@npm:^1.10.0, shell-quote@npm:^1.12.0":
   version: 1.12.0
   resolution: "shell-quote@npm:1.12.0"
   checksum: 10c0/1605a4ed6a758bf13de7cb8197a4184d8015f7a4dbdcd6cd4a717d5b30b3ae7666300cc4ae7f3155cf80ace9739e9e82061ee5aa1a648f53f5fab31a220816d0
-  languageName: node
-  linkType: hard
-
-"shell-quote@npm:^1.10.0, shell-quote@npm:^1.12.0":
-  version: 1.12.1
-  resolution: "shell-quote@npm:1.12.1"
-  checksum: 10c0/197cdc0b5fcfe94e36bb59cc73501e38b1af692e8fa42f7e167e2aae872ad5b28de5b8aad81ab58a4a470f379d19f9782d61ce5d22c91306b34567472d1b56b5
   languageName: node
   linkType: hard
 
@@ -7752,7 +7745,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"unified-engine@npm:^11.0.0":
+"unified-engine@npm:^11.0.0, unified-engine@npm:^11.3.0 || ^12.0.1":
   version: 11.3.0
   resolution: "unified-engine@npm:11.3.0"
   dependencies:
@@ -7776,33 +7769,6 @@ __metadata:
     vfile-statistics: "npm:^3.0.0"
     yaml: "npm:^2.0.0"
   checksum: 10c0/ad557a173cc71da16972010532cba3be8045d610715debabfcc8f823e232011c18de26636c0c81200b21f91ac563d58f5b157df703fa932be20711b57e212d4f
-  languageName: node
-  linkType: hard
-
-"unified-engine@npm:^11.3.0 || ^12.0.1":
-  version: 12.0.1
-  resolution: "unified-engine@npm:12.0.1"
-  dependencies:
-    "@types/debug": "npm:^4.0.0"
-    "@types/is-empty": "npm:^1.0.0"
-    "@types/node": "npm:*"
-    "@types/unist": "npm:^3.0.0"
-    debug: "npm:^4.0.0"
-    extend: "npm:^3.0.0"
-    ignore: "npm:^7.0.0"
-    is-empty: "npm:^1.0.0"
-    is-plain-obj: "npm:^4.0.0"
-    load-plugin: "npm:^7.0.0"
-    minimatch: "npm:^11.0.0"
-    parse-json: "npm:^8.0.0"
-    trough: "npm:^2.0.0"
-    unist-util-inspect: "npm:^8.0.0"
-    vfile: "npm:^6.0.0"
-    vfile-message: "npm:^4.0.0"
-    vfile-reporter: "npm:^8.0.0"
-    vfile-statistics: "npm:^3.0.0"
-    yaml: "npm:^2.0.0"
-  checksum: 10c0/b8d7f81ac9be14fc8e00895cde8397e673486eea41db30717e744e7410250a6133b88ac440592499954a97809c2feffb0d7c37ba7a009362b23f71b6948d6b07
   languageName: node
   linkType: hard
 
@@ -8309,7 +8275,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"yargs@npm:18.2.0":
+"yargs@npm:18.2.0, yargs@npm:^18.0.0":
   version: 18.2.0
   resolution: "yargs@npm:18.2.0"
   dependencies:
@@ -8320,20 +8286,6 @@ __metadata:
     y18n: "npm:^5.0.5"
     yargs-parser: "npm:^22.0.0"
   checksum: 10c0/7419338c3c00f9143ec6b6ab168335061c6f5342d161642aec23ff119e28cac1c417e0eca1d7dc82fd084f07207cc5d34c7d8315f605c0e3dbf12c350e405f3f
-  languageName: node
-  linkType: hard
-
-"yargs@npm:^18.0.0":
-  version: 18.2.1
-  resolution: "yargs@npm:18.2.1"
-  dependencies:
-    cliui: "npm:^9.0.1"
-    escalade: "npm:^3.1.1"
-    get-caller-file: "npm:^2.0.5"
-    string-width: "npm:^8.2.1"
-    y18n: "npm:^5.0.5"
-    yargs-parser: "npm:^22.0.0"
-  checksum: 10c0/40342cfcc42e6668d54a67be59f07f355d52ed7715e19ae4a94346510d9b301018a8661ceb8765974f525099c6143794ad1ca7c10c50fab32b05ce6568909b98
   languageName: node
   linkType: hard
 
