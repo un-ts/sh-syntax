@@ -66,16 +66,19 @@ describe('LangVariantNames', () => {
 })
 
 describe('variant by name', () => {
-  it.each(DIALECT_SNIPPETS)('parses %s only under the shells that have it', (_, text, shells) => {
-    // Given - the names expected to accept the snippet
-    const expected: readonly string[] = shells
+  it.each(DIALECT_SNIPPETS)(
+    'parses %s only under the shells that have it',
+    (_label, text, shells) => {
+      // Given - the names expected to accept the snippet
+      const expected: readonly string[] = shells
 
-    // When - parsing it under every name
-    const accepting = NAMES.map(([name]) => name).filter(name => isAccepted(text, name))
+      // When - parsing it under every name
+      const accepting = NAMES.map(([name]) => name).filter(name => isAccepted(text, name))
 
-    // Then - only those shells accept it
-    expect(accepting).toStrictEqual(expected)
-  })
+      // Then - only those shells accept it
+      expect(accepting).toStrictEqual(expected)
+    },
+  )
 
   it.each(NAMES)('parses under "%s" as under its LangVariant value', (name, value) => {
     for (const [_label, text] of DIALECT_SNIPPETS) {
