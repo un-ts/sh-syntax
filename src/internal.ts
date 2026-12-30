@@ -3,6 +3,8 @@ import {
   type File,
   type IParseError,
   LangVariant,
+  type LangVariantName,
+  LangVariantNames,
   type PrintableNode,
   type ShPrintOptions,
   type SplitBracesResult,
@@ -53,13 +55,27 @@ const MAX_STOP_AT_BYTES = 4
 const STOP_AT_OPTION_OFFSET = 16
 const RESULT_HEADER_BYTES = 4
 
-const supportedVariants = new Set<LangVariant>([
-  LangVariant.LangBash,
-  LangVariant.LangPOSIX,
-  LangVariant.LangMirBSDKorn,
-  LangVariant.LangBats,
-  LangVariant.LangZsh,
-])
+/** Every `LangVariant` the parser supports: the ones a name stands for, so not `LangAuto`. */
+const supportedVariants = new Set<LangVariant>(Object.values(LangVariantNames))
+
+/**
+ * Turns a `variant` option into its `LangVariant`, and throws for one the parser doesn't support.
+ *
+ * @param variant - A shell name or a `LangVariant` value.
+ * @returns The `LangVariant` value to give the parser.
+ */
+const resolveVariant = (variant: LangVariant | LangVariantName): LangVariant => {
+  const resolved =
+    typeof variant === 'string' && Object.hasOwn(LangVariantNames, variant)
+      ? LangVariantNames[variant]
+      : variant
+
+  if (typeof resolved === 'string' || !supportedVariants.has(resolved)) {
+    throw new InputError(`Unsupported shell variant: ${variant}`)
+  }
+
+  return resolved
+}
 
 let encoder: TextEncoder | undefined
 let decoder: TextDecoder | undefined
@@ -158,9 +174,7 @@ const writeOptions = (
   // eslint-disable-next-line unicorn/no-top-level-assignment-in-function -- lazy module cache
   encoder ??= new TextEncoder()
 
-  if (!supportedVariants.has(variant)) {
-    throw new InputError(`Unsupported shell variant: ${variant}`)
-  }
+  const langVariant = resolveVariant(variant)
 
   const stopAtBytes = encoder.encode(stopAt)
   if (stopAtBytes.byteLength > MAX_STOP_AT_BYTES) {
@@ -170,7 +184,7 @@ const writeOptions = (
   const optionValues = [
     printOutput,
     keepComments,
-    variant,
+    langVariant,
     recoverErrors,
     0,
     stopAtBytes.byteLength,

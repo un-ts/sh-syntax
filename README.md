@@ -22,6 +22,7 @@ A WASM shell parser and formatter with bash support, based on [mvdan/sh](https:/
   - [API](#api)
     - [node](#node)
     - [syntax tree](#syntax-tree)
+    - [shell variant](#shell-variant)
     - [source offsets](#source-offsets)
     - [browser](#browser)
     - [workerd](#workerd)
@@ -133,7 +134,7 @@ import { LangVariant, parse, walk } from 'sh-syntax'
 
 const ast = await parse("echo 'Hello World!'", {
   keepComments: true,
-  variant: LangVariant.LangBash,
+  variant: LangVariant.LangBash, // or by name: 'bash'
   filepath: 'script.sh',
 })
 
@@ -166,6 +167,36 @@ nearest enclosing node, the key in the nearest enclosing object (which may be a
 non-node wrapper), and the array index; `parent`, `prop`, and `index` are null
 when absent. Returning `false` from `enter` skips a node's children, while
 `false` from `exit` stops the walk.
+
+#### shell variant
+
+`variant` selects the shell language to parse. It takes a `LangVariant` value or
+the shell's name, and defaults to Bash:
+
+```ts
+import { LangVariant, LangVariantNames, parse, type ShOptions } from 'sh-syntax'
+
+await parse('echo ${(U)name}', { variant: 'zsh' })
+await parse('echo ${(U)name}', { variant: LangVariant.LangZsh })
+
+// The names, for a list of choices: bash, bats, dash, mksh, posix, sh, zsh
+Object.keys(LangVariantNames)
+
+// Options declared apart from the call keep the name's type with `satisfies`.
+const options = { variant: 'zsh' } satisfies ShOptions
+```
+
+| Name                  | `LangVariant`    | Shell                             |
+| --------------------- | ---------------- | --------------------------------- |
+| `bash`                | `LangBash`       | GNU Bash                          |
+| `bats`                | `LangBats`       | Bash Automated Testing System     |
+| `mksh`                | `LangMirBSDKorn` | MirBSD Korn Shell                 |
+| `posix`, `sh`, `dash` | `LangPOSIX`      | POSIX Shell                       |
+| `zsh`                 | `LangZsh`        | Z shell, experimental in mvdan/sh |
+
+Names are case-sensitive, as in `shfmt -ln`. An unknown name or value throws an
+`InputError`. `LangVariant.LangAuto` has no name, since the parser doesn't
+support it.
 
 #### source offsets
 

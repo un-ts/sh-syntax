@@ -457,13 +457,18 @@ test('recoverErrors marks recovered positions', () => {
 
 test('unsupported variants are rejected', () => {
   expect(() => parseSync('echo hi', { variant: LangVariant.LangAuto })).toThrow(TypeError)
-  expect(() => parseSync('echo hi', { variant: 0 })).toThrow(TypeError)
+  expect(() => parseSync('echo hi', { variant: 0 as never })).toThrow(TypeError)
 })
 
 test('lang variants are exported', () => {
-  expect(LangVariant.LangBash).toBe(1)
-  expect(LangVariant.LangPOSIX).toBe(2)
-  expect(LangVariant.LangMirBSDKorn).toBe(4)
+  expect(LangVariant).toStrictEqual({
+    LangBash: 1,
+    LangPOSIX: 2,
+    LangMirBSDKorn: 4,
+    LangBats: 8,
+    LangZsh: 16,
+    LangAuto: 32,
+  })
 })
 
 test('walk visits parameter expansion helper nodes', () => {
