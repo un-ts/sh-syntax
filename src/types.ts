@@ -2,6 +2,22 @@ import type { Assign, Command, File, Stmt, Word, WordPart } from './ast-types.js
 
 export type ValueOf<T> = T[keyof T]
 
+/**
+ * The shell language variants of mvdan/sh, each a bit flag with the value its Go `LangVariant`
+ * constant has.
+ *
+ * Pass one as the `variant` option, or pass its name from {@link LangVariantNames} instead.
+ *
+ * Each value is written as a number literal, not as the `1 << iota` shift mvdan/sh uses, because
+ * TypeScript types a shift as `number` even under `as const`. Only a literal gives each member its
+ * own type, which is what stops an arbitrary number from being accepted as a `variant`.
+ *
+ * Each member's doc comment gives the shift its value stands for. A new member takes the next
+ * shift's result, written as a literal.
+ *
+ * @example
+ *   await parse('echo ${(U)foo}', { variant: LangVariant.LangZsh })
+ */
 export const LangVariant = {
   /**
    * LangBash corresponds to the GNU Bash language, as described in its manual at
@@ -13,6 +29,8 @@ export const LangVariant = {
    *
    * Note: as of mvdan/sh v3.13, {@link LangVariant} values are bit flags (`1 << iota`) rather than
    * a sequential enum, so every value changed from the previous release.
+   *
+   * Its value is `1 << 0`.
    */
   LangBash: 1,
   /**
@@ -20,8 +38,10 @@ export const LangVariant = {
    * https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html.
    *
    * Its string representation is "posix" or "sh".
+   *
+   * Its value is `1 << 1`.
    */
-  LangPOSIX: 1 << 1,
+  LangPOSIX: 2,
   /**
    * LangMirBSDKorn corresponds to the MirBSD Korn Shell, also known as mksh, as described at
    * https://www.mirbsd.org/htman/i386/man1/mksh.htm. Note that it shares some features with Bash,
@@ -30,16 +50,20 @@ export const LangVariant = {
    * We currently follow mksh version 59.
    *
    * Its string representation is "mksh".
+   *
+   * Its value is `1 << 2`.
    */
-  LangMirBSDKorn: 1 << 2,
+  LangMirBSDKorn: 4,
   /**
    * LangBats corresponds to the Bash Automated Testing System language, as described at
    * https://github.com/bats-core/bats-core. Note that it's just a small extension of the Bash
    * language.
    *
    * Its string representation is "bats".
+   *
+   * Its value is `1 << 3`.
    */
-  LangBats: 1 << 3,
+  LangBats: 8,
   /**
    * LangZsh corresponds to the Z shell, as described at https://www.zsh.org/.
    *
@@ -48,19 +72,104 @@ export const LangVariant = {
    * v3.13.0.
    *
    * Its string representation is "zsh".
+   *
+   * Its value is `1 << 4`.
    */
-  LangZsh: 1 << 4,
+  LangZsh: 16,
   /**
    * LangAuto corresponds to automatic language detection, commonly used by end-user applications
    * like shfmt, which can guess a file's language variant given its filename or shebang.
    *
    * At this time, [Variant] does not support LangAuto.
+   *
+   * Its value is `1 << 5`.
    */
-  LangAuto: 1 << 5,
+  LangAuto: 32,
 } as const
 
+/**
+ * The value of a shell language variant: `1`, `2`, `4`, `8`, `16` or `32`.
+ *
+ * @example
+ *   const variant: LangVariant = LangVariant.LangZsh // 16
+ */
 export type LangVariant = ValueOf<typeof LangVariant>
 
+/**
+ * The shell names `variant` accepts, each with the {@link LangVariant} it stands for.
+ *
+ * They are the names `LangVariant.Set` accepts in mvdan/sh's `syntax/parser.go`, without "auto",
+ * which the parser doesn't support. Keep the two in step when mvdan/sh adds a variant.
+ *
+ * @example
+ *   Object.keys(LangVariantNames) // ['bash', 'bats', 'dash', 'mksh', 'posix', 'sh', 'zsh']
+ *   LangVariantNames.zsh === LangVariant.LangZsh // true
+ */
+export const LangVariantNames = {
+  /**
+   * GNU Bash.
+   *
+   * @see {@link LangVariant.LangBash}
+   */
+  bash: LangVariant.LangBash,
+
+  /**
+   * The Bash Automated Testing System, a small extension of Bash.
+   *
+   * @see {@link LangVariant.LangBats}
+   */
+  bats: LangVariant.LangBats,
+
+  /**
+   * The Debian Almquist shell, parsed as POSIX Shell.
+   *
+   * @see {@link LangVariant.LangPOSIX}
+   */
+  dash: LangVariant.LangPOSIX,
+
+  /**
+   * The MirBSD Korn Shell.
+   *
+   * @see {@link LangVariant.LangMirBSDKorn}
+   */
+  mksh: LangVariant.LangMirBSDKorn,
+
+  /**
+   * POSIX Shell.
+   *
+   * @see {@link LangVariant.LangPOSIX}
+   */
+  posix: LangVariant.LangPOSIX,
+
+  /**
+   * POSIX Shell, under its usual command name.
+   *
+   * @see {@link LangVariant.LangPOSIX}
+   */
+  sh: LangVariant.LangPOSIX,
+
+  /**
+   * The Z shell.
+   *
+   * @see {@link LangVariant.LangZsh}
+   */
+  zsh: LangVariant.LangZsh,
+} as const
+
+/**
+ * A shell name that `variant` accepts.
+ *
+ * @example
+ *   const name: LangVariantName = 'zsh'
+ */
+export type LangVariantName = keyof typeof LangVariantNames
+
+/**
+ * The options that decide how shell source is parsed, named after mvdan/sh's parser options.
+ *
+ * @example
+ *   const options: ShParserOptions = { keepComments: true, variant: 'zsh' }
+ */
 export interface ShParserOptions {
   /**
    * KeepComments makes the parser parse comments and attach them to nodes, as opposed to discarding
@@ -68,10 +177,11 @@ export interface ShParserOptions {
    */
   keepComments?: boolean
   /**
-   * LangVariant describes a shell language variant to use when tokenizing and parsing shell code.
-   * Defaults to {@link LangVariant.LangBash} when omitted.
+   * LangVariant describes a shell language variant to use when tokenizing and parsing shell code,
+   * as a {@link LangVariant} value or by its {@link LangVariantName}, such as `'zsh'`. Defaults to
+   * {@link LangVariant.LangBash} when omitted.
    */
-  variant?: LangVariant
+  variant?: LangVariant | LangVariantName
   /**
    * StopAt configures the lexer to stop at an arbitrary word, treating it as if it were the end of
    * the input. It can contain any characters except whitespace, and cannot be over four bytes in
