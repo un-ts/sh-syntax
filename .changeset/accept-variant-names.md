@@ -1,5 +1,5 @@
 ---
-"sh-syntax": minor
+"sh-syntax": patch
 ---
 
 `variant` now accepts a shell's name as well as a `LangVariant` value: `bash`, `bats`, `dash`, `mksh`, `posix`, `sh` or `zsh`, the names `mvdan/sh` accepts, so `parse(text, { variant: 'zsh' })` works. The new `LangVariantNames` map and `LangVariantName` type export them. An unknown name throws an `InputError`, as an unknown value does.
