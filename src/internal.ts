@@ -67,16 +67,15 @@ const supportedVariants = new Set<LangVariant>(Object.values(LangVariantNames))
  *   such as `LangVariant.LangAuto`.
  */
 const resolveVariant = (variant: LangVariant | LangVariantName): LangVariant => {
-  const resolved =
-    typeof variant === 'string' && Object.hasOwn(LangVariantNames, variant)
-      ? LangVariantNames[variant]
-      : variant
-
-  if (typeof resolved === 'string' || !supportedVariants.has(resolved)) {
-    throw new InputError(`Unsupported shell variant: ${variant}`)
+  if (typeof variant === 'string') {
+    if (Object.hasOwn(LangVariantNames, variant)) {
+      return LangVariantNames[variant]
+    }
+  } else if (supportedVariants.has(variant)) {
+    return variant
   }
 
-  return resolved
+  throw new InputError(`Unsupported shell variant: ${variant}`)
 }
 
 let encoder: TextEncoder | undefined
