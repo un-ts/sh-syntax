@@ -78,7 +78,7 @@ describe('variant by name', () => {
   })
 
   it.each(NAMES)('parses under "%s" as under its LangVariant value', (name, value) => {
-    for (const [, text] of DIALECT_SNIPPETS) {
+    for (const [_label, text] of DIALECT_SNIPPETS) {
       // When/Then - the name and the value agree on every snippet
       expect(isAccepted(text, name)).toBe(isAccepted(text, value))
     }

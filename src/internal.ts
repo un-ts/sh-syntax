@@ -63,6 +63,8 @@ const supportedVariants = new Set<LangVariant>(Object.values(LangVariantNames))
  *
  * @param variant - A shell name or a `LangVariant` value.
  * @returns The `LangVariant` value to give the parser.
+ * @throws {InputError} When `variant` is an unknown name, or a value the parser doesn't support,
+ *   such as `LangVariant.LangAuto`.
  */
 const resolveVariant = (variant: LangVariant | LangVariantName): LangVariant => {
   const resolved =
