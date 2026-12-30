@@ -440,9 +440,11 @@ test('error taxonomy is stable', () => {
 })
 
 test('input encoding is explicit', async () => {
-  const ast = parseSync("echo '\u{D800}'")
+  const surrogate = '\u{D800}'
+  const replacementCharacter = '\u{FFFD}'
+  const ast = parseSync(`echo '${surrogate}'`)
   expect(ast.stmts[0]?.cmd?.type).toBe('CallExpr')
-  expect(JSON.stringify(ast)).toContain('\u{FFFD}')
+  expect(JSON.stringify(ast)).toContain(replacementCharacter)
   const bytes = new Uint8Array([101, 99, 104, 111])
   expect(() => parseSync(bytes as never)).toThrow(InputError)
   await expect(parse(bytes as never)).rejects.toBeInstanceOf(InputError)

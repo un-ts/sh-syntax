@@ -114,6 +114,8 @@ export interface WhileClause extends BaseNode {
   doPos: Pos
   donePos: Pos
   until: boolean
+  braces: boolean
+  short: boolean
   cond: Stmt[]
   condComments: Comment[]
   do: Stmt[]
@@ -126,7 +128,9 @@ export interface ForClause extends BaseNode {
   doPos: Pos
   donePos: Pos
   select: boolean
+  foreach: boolean
   braces: boolean
+  short: boolean
   loop: Loop | null
   do: Stmt[]
   doComments: Comment[]
@@ -138,6 +142,7 @@ export interface RepeatClause extends BaseNode {
   doPos: Pos
   donePos: Pos
   braces: boolean
+  short: boolean
   count: Word | null
   do: Stmt[]
   doComments: Comment[]
@@ -148,6 +153,8 @@ export interface WordIter extends BaseNode {
   name: Lit | null
   names: Lit[]
   inPos: Pos
+  lparen: Pos
+  rparen: Pos
   items: Word[]
 }
 
@@ -327,6 +334,7 @@ export interface CaseItem extends BaseNode {
   type: 'CaseItem'
   op: CaseOperator
   opPos: Pos
+  lparen: Pos
   comments: Comment[]
   patterns: Word[]
   stmts: Stmt[]

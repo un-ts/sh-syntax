@@ -4683,7 +4683,7 @@ exports[`parser and printer > should format all fixtures > install.sh ast 1`] = 
   "ForClause": 12,
   "FuncDecl": 109,
   "IfClause": 579,
-  "Lit": 8717,
+  "Lit": 8713,
   "ParamExp": 1680,
   "Redirect": 107,
   "SglQuoted": 560,
