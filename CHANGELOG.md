@@ -1,5 +1,11 @@
 # sh-syntax
 
+## 0.8.8
+
+### Patch Changes
+
+- [#190](https://github.com/un-ts/sh-syntax/pull/190) [`25fe734`](https://github.com/un-ts/sh-syntax/commit/25fe734e4ac1491075f7611f6eac7e31c90c3acb) Thanks [@renovate](https://github.com/apps/renovate)! - Update `mvdan.cc/sh/v3` to v3.15.0. AST nodes gain the new upstream fields (`WhileClause.braces`/`short`, `ForClause.foreach`/`short`, `RepeatClause.short`, `WordIter.lparen`/`rparen`, `CaseItem.lparen`), and parser/printer behavior picks up the upstream fixes, including heredoc and comment handling.
+
 ## 0.8.7
 
 ### Patch Changes
