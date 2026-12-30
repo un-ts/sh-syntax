@@ -12,8 +12,8 @@ export type ValueOf<T> = T[keyof T]
  * TypeScript types a shift as `number` even under `as const`. Only a literal gives each member its
  * own type, which is what stops an arbitrary number from being accepted as a `variant`.
  *
- * A new member takes the next shift's result, written as a literal: the one after `LangAuto`, which
- * is `1 << 5`, is `1 << 6`, so `64`.
+ * The shift each value stands for is noted beside it. A new member takes the next shift's result,
+ * written as a literal.
  *
  * @example
  *   await parse('echo ${(U)foo}', { variant: LangVariant.LangZsh })
@@ -30,14 +30,14 @@ export const LangVariant = {
    * Note: as of mvdan/sh v3.13, {@link LangVariant} values are bit flags (`1 << iota`) rather than
    * a sequential enum, so every value changed from the previous release.
    */
-  LangBash: 1,
+  LangBash: 1, // 1 << 0
   /**
    * LangPOSIX corresponds to the POSIX Shell language, as described at
    * https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html.
    *
    * Its string representation is "posix" or "sh".
    */
-  LangPOSIX: 2,
+  LangPOSIX: 2, // 1 << 1
   /**
    * LangMirBSDKorn corresponds to the MirBSD Korn Shell, also known as mksh, as described at
    * https://www.mirbsd.org/htman/i386/man1/mksh.htm. Note that it shares some features with Bash,
@@ -47,7 +47,7 @@ export const LangVariant = {
    *
    * Its string representation is "mksh".
    */
-  LangMirBSDKorn: 4,
+  LangMirBSDKorn: 4, // 1 << 2
   /**
    * LangBats corresponds to the Bash Automated Testing System language, as described at
    * https://github.com/bats-core/bats-core. Note that it's just a small extension of the Bash
@@ -55,7 +55,7 @@ export const LangVariant = {
    *
    * Its string representation is "bats".
    */
-  LangBats: 8,
+  LangBats: 8, // 1 << 3
   /**
    * LangZsh corresponds to the Z shell, as described at https://www.zsh.org/.
    *
@@ -65,14 +65,14 @@ export const LangVariant = {
    *
    * Its string representation is "zsh".
    */
-  LangZsh: 16,
+  LangZsh: 16, // 1 << 4
   /**
    * LangAuto corresponds to automatic language detection, commonly used by end-user applications
    * like shfmt, which can guess a file's language variant given its filename or shebang.
    *
    * At this time, [Variant] does not support LangAuto.
    */
-  LangAuto: 32,
+  LangAuto: 32, // 1 << 5
 } as const
 
 /**
