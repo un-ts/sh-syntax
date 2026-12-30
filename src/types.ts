@@ -8,6 +8,13 @@ export type ValueOf<T> = T[keyof T]
  *
  * Pass one as the `variant` option, or pass its name from {@link LangVariantNames} instead.
  *
+ * Each value is written as a number literal, not as the `1 << iota` shift mvdan/sh uses, because
+ * TypeScript types a shift as `number` even under `as const`. Only a literal gives each member its
+ * own type, which is what stops an arbitrary number from being accepted as a `variant`.
+ *
+ * A new member takes the next shift's result, written as a literal: the one after `LangAuto`, which
+ * is `1 << 5`, is `1 << 6`, so `64`.
+ *
  * @example
  *   await parse('echo ${(U)foo}', { variant: LangVariant.LangZsh })
  */
@@ -87,25 +94,53 @@ export type LangVariant = ValueOf<typeof LangVariant>
  *   LangVariantNames.zsh === LangVariant.LangZsh // true
  */
 export const LangVariantNames = {
-  /** GNU Bash. */
+  /**
+   * GNU Bash.
+   *
+   * @see {@link LangVariant.LangBash}
+   */
   bash: LangVariant.LangBash,
 
-  /** The Bash Automated Testing System, a small extension of Bash. */
+  /**
+   * The Bash Automated Testing System, a small extension of Bash.
+   *
+   * @see {@link LangVariant.LangBats}
+   */
   bats: LangVariant.LangBats,
 
-  /** The Debian Almquist shell, parsed as POSIX Shell. */
+  /**
+   * The Debian Almquist shell, parsed as POSIX Shell.
+   *
+   * @see {@link LangVariant.LangPOSIX}
+   */
   dash: LangVariant.LangPOSIX,
 
-  /** The MirBSD Korn Shell. */
+  /**
+   * The MirBSD Korn Shell.
+   *
+   * @see {@link LangVariant.LangMirBSDKorn}
+   */
   mksh: LangVariant.LangMirBSDKorn,
 
-  /** POSIX Shell. */
+  /**
+   * POSIX Shell.
+   *
+   * @see {@link LangVariant.LangPOSIX}
+   */
   posix: LangVariant.LangPOSIX,
 
-  /** POSIX Shell, under its usual command name. */
+  /**
+   * POSIX Shell, under its usual command name.
+   *
+   * @see {@link LangVariant.LangPOSIX}
+   */
   sh: LangVariant.LangPOSIX,
 
-  /** The Z shell. */
+  /**
+   * The Z shell.
+   *
+   * @see {@link LangVariant.LangZsh}
+   */
   zsh: LangVariant.LangZsh,
 } as const
 
