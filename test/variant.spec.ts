@@ -22,7 +22,7 @@ const NAMES = [
   ['posix', LangVariant.LangPOSIX],
   ['sh', LangVariant.LangPOSIX],
   ['zsh', LangVariant.LangZsh],
-] as const satisfies ReadonlyArray<readonly [LangVariantName, LangVariant]>
+] as const satisfies readonly (readonly [LangVariantName, LangVariant])[]
 
 /** Syntax the parser accepts in some shells only, with the names that accept it. */
 const DIALECT_SNIPPETS = [
@@ -32,7 +32,7 @@ const DIALECT_SNIPPETS = [
   ['a coprocess', 'coproc foo { bar; }', ['bash', 'bats']],
   ['a function named "function"', 'function() { true; }', ['dash', 'posix', 'sh', 'zsh']],
   ['a here-string', 'foo <<<x', ['bash', 'bats', 'mksh', 'zsh']],
-] as const satisfies ReadonlyArray<readonly [string, string, readonly LangVariantName[]]>
+] as const satisfies readonly (readonly [string, string, readonly LangVariantName[]])[]
 
 /** Strings that are no shell name, prototype keys and upstream's unsupported "auto" included. */
 const UNKNOWN_NAMES = ['', 'auto', 'constructor', 'toString', 'Zsh', 'zhs', '__proto__', '16']

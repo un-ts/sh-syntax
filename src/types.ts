@@ -2,6 +2,15 @@ import type { Assign, Command, File, Stmt, Word, WordPart } from './ast-types.js
 
 export type ValueOf<T> = T[keyof T]
 
+/**
+ * The shell language variants of mvdan/sh, each a bit flag with the value its Go `LangVariant`
+ * constant has.
+ *
+ * Pass one as the `variant` option, or pass its name from {@link LangVariantNames} instead.
+ *
+ * @example
+ *   await parse('echo ${(U)foo}', { variant: LangVariant.LangZsh })
+ */
 export const LangVariant = {
   /**
    * LangBash corresponds to the GNU Bash language, as described in its manual at
@@ -59,6 +68,12 @@ export const LangVariant = {
   LangAuto: 32,
 } as const
 
+/**
+ * The value of a shell language variant: `1`, `2`, `4`, `8`, `16` or `32`.
+ *
+ * @example
+ *   const variant: LangVariant = LangVariant.LangZsh // 16
+ */
 export type LangVariant = ValueOf<typeof LangVariant>
 
 /**
@@ -74,16 +89,22 @@ export type LangVariant = ValueOf<typeof LangVariant>
 export const LangVariantNames = {
   /** GNU Bash. */
   bash: LangVariant.LangBash,
+
   /** The Bash Automated Testing System, a small extension of Bash. */
   bats: LangVariant.LangBats,
+
   /** The Debian Almquist shell, parsed as POSIX Shell. */
   dash: LangVariant.LangPOSIX,
+
   /** The MirBSD Korn Shell. */
   mksh: LangVariant.LangMirBSDKorn,
+
   /** POSIX Shell. */
   posix: LangVariant.LangPOSIX,
+
   /** POSIX Shell, under its usual command name. */
   sh: LangVariant.LangPOSIX,
+
   /** The Z shell. */
   zsh: LangVariant.LangZsh,
 } as const
@@ -96,6 +117,12 @@ export const LangVariantNames = {
  */
 export type LangVariantName = keyof typeof LangVariantNames
 
+/**
+ * The options that decide how shell source is parsed, named after mvdan/sh's parser options.
+ *
+ * @example
+ *   const options: ShParserOptions = { keepComments: true, variant: 'zsh' }
+ */
 export interface ShParserOptions {
   /**
    * KeepComments makes the parser parse comments and attach them to nodes, as opposed to discarding
