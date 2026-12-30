@@ -55,7 +55,7 @@ const isAccepted = (text: string, variant: ShOptions['variant']): boolean => {
 }
 
 describe('LangVariantNames', () => {
-  it('holds exactly the names mvdan/sh accepts, without "auto"', () => {
+  it('holds each name once, with its variant', () => {
     // When - reading the map
     const names = Object.keys(LangVariantNames)
 
@@ -94,10 +94,12 @@ describe('variant by name', () => {
     // When - parsing and printing it by name
     const ast = await parse(text, { variant: 'zsh' })
     const printed = await print(text, { variant: 'zsh' })
+    const printedFromAst = await print(ast, { variant: 'zsh' })
 
-    // Then - both succeed
+    // Then - each succeeds
     expect(ast.stmts).toHaveLength(1)
     expect(printed).toBe(`${text}\n`)
+    expect(printedFromAst).toBe(`${text}\n`)
 
     // And - bash, by name, rejects it
     await expect(parse(text, { variant: 'bash' })).rejects.toThrow(SyntaxError)
