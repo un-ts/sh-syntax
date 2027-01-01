@@ -5,7 +5,7 @@
 ### Patch Changes
 
 - [#195](https://github.com/un-ts/sh-syntax/pull/195) [`fca0bd3`](https://github.com/un-ts/sh-syntax/commit/fca0bd37cf73a086e36ca83b75c4b2701927fa29) Thanks [@jjloneman](https://github.com/jjloneman)! - `variant` now accepts a shell's name as well as a `LangVariant` value: `bash`, `bats`, `dash`, `mksh`, `posix`, `sh` or `zsh`, the names `mvdan/sh` accepts, so `parse(text, { variant: 'zsh' })` works. The new `LangVariantNames` map and `LangVariantName` type export them. An unknown name throws an `InputError`, as an unknown value does.
-  
+
   Every `LangVariant` member is now typed as a literal (`1`, `2`, `4`, `8`, `16`, `32`) instead of `number`, so `variant` no longer accepts an arbitrary `number` at compile time. Code that passes `LangVariant.LangZsh` and the like is unaffected, and nothing changes at run time.
 
 ## 0.8.8
